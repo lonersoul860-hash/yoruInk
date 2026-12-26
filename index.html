@@ -23,6 +23,7 @@ form{display:grid;gap:10px;max-width:520px}
 </style></head><body>
 <header><b>Yoru Ink</b><a href="#home">Home</a><a href="#explore">Explore</a><a href="#library">My library</a><a href="#studio" id="sl" hidden>Creator studio</a><a href="#login" id="ll">Log in</a></header>
 <main id="app">Loading…</main>
+<footer style="border-top:1px solid var(--line);padding:20px 4vw;display:flex;gap:18px;flex-wrap:wrap"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><small>© 2026 Yoru Ink</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // Paste your own two values here. Never use the secret or service_role key.
@@ -61,7 +62,22 @@ const putCh=async(id,c)=>ok(await sb.from('chapters').upsert({series_id:id,n:c.n
 const dropFiles=async urls=>{const p=urls.map(u=>u.split('/art/')[1]).filter(Boolean);if(p.length)ok(await sb.storage.from('art').remove(p))};
 let busy=false;
 async function run(job,next){if(busy)return;busy=true;alertLine('Saving…');try{await job();await pull();busy=false;if(next&&location.hash!=='#'+next)location.hash=next;else route()}catch(e){busy=false;alertLine('Not saved: '+esc(e.message))}}
+const MAIL='lonersoul860@gmail.com',mail=`<a href="mailto:${MAIL}"><u>${MAIL}</u></a>`;
+const info=(title,parts)=>()=>{app.innerHTML=`<h2>${title}</h2>`+parts.map(([h,t])=>(h?`<h3>${h}</h3>`:'')+`<p>${t}</p>`).join('')};
 const views={
+about:info('About Yoru Ink',[['','Yoru Ink is an independent home for original manga, written and designed by its creator. Read new chapters here, bookmark series and follow each story as it grows.']]),
+contact:info('Contact',[['',`For feedback, permissions, problem reports or account deletion, email ${mail}.`]]),
+privacy:info('Privacy Policy',[['','Last updated 26 December 2026.'],
+['What we collect','If you create an account, we store your email address and login details through Supabase. Passwords are handled by Supabase and are not visible to us.'],
+['Data on your device','Bookmarks, ratings, reading progress and your login session are saved in your browser. Clearing browser data removes them.'],
+['Services we use','Supabase provides accounts and storage, GitHub Pages hosts the site and Google Fonts supplies fonts. These providers may receive technical data such as your IP address.'],
+['Advertising and cookies','We may show ads through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com"><u>Google Ads Settings</u></a>.'],
+['Your choices',`To see, correct or delete your account data, email ${mail}.`]]),
+terms:info('Terms and Conditions',[['','Last updated 26 December 2026.'],
+['Ownership','Manga, artwork and text published here belong to their creator. Do not copy, repost, sell or use them to train AI without written permission.'],
+['Accounts','Keep your password private. Accounts that misuse or attack the site may be removed.'],
+['Availability','The site is provided as it is. Content and features may change or be unavailable at times.'],
+['Contact',`Questions about these terms: ${mail}.`]]),
 login(){if(!sb){app.innerHTML='<h2>Log in</h2><p>Login is not set up yet. Add your Supabase URL and key near the top of the script.</p>';return}
 if(user){app.innerHTML=`<h2>Your account</h2><p>${esc(user.email)}${creator?', creator':''}</p><button id="lo">Log out</button>`;$('#lo').onclick=async()=>{await sb.auth.signOut();await auth();route()};return}
 app.innerHTML='<h2>Log in</h2><form id="lf"><input type="email" name="email" placeholder="Email" autocomplete="email" required><input type="password" name="password" placeholder="Password" autocomplete="current-password" required><button class="go">Log in</button><button type="button" id="su">Sign up</button><p role="alert" id="err"></p></form>';
