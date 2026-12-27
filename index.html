@@ -23,6 +23,18 @@ form{display:grid;gap:10px;max-width:520px}
 </style></head><body>
 <header><b>Yoru Ink</b><a href="#home">Home</a><a href="#explore">Explore</a><a href="#library">My library</a><a href="#studio" id="sl" hidden>Creator studio</a><a href="#login" id="ll">Log in</a></header>
 <main id="app">Loading…</main>
+<div style="display:flex;justify-content:center;min-height:50px;margin:16px 0;overflow:hidden">
+<script>
+  atOptions = {
+    'key' : 'ba17dbf0c57e4605f76a75e82e041435',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/ba17dbf0c57e4605f76a75e82e041435"></script>
+</div>
 <footer style="border-top:1px solid var(--line);padding:20px 4vw;display:flex;gap:18px;flex-wrap:wrap"><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><small>© 2026 Yoru Ink</small></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -67,11 +79,12 @@ const info=(title,parts)=>()=>{app.innerHTML=`<h2>${title}</h2>`+parts.map(([h,t
 const views={
 about:info('About Yoru Ink',[['','Yoru Ink is an independent home for original manga, written and designed by its creator. Read new chapters here, bookmark series and follow each story as it grows.']]),
 contact:info('Contact',[['',`For feedback, permissions, problem reports or account deletion, email ${mail}.`]]),
-privacy:info('Privacy Policy',[['','Last updated 26 December 2026.'],
+privacy:info('Privacy Policy',[['','Last updated 27 December 2026.'],
 ['What we collect','If you create an account, we store your email address and login details through Supabase. Passwords are handled by Supabase and are not visible to us.'],
 ['Data on your device','Bookmarks, ratings, reading progress and your login session are saved in your browser. Clearing browser data removes them.'],
 ['Services we use','Supabase provides accounts and storage, GitHub Pages hosts the site and Google Fonts supplies fonts. These providers may receive technical data such as your IP address.'],
 ['Advertising and cookies','We may show ads through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com"><u>Google Ads Settings</u></a>.'],
+['','We also show ads through Adsterra. Adsterra and its advertising partners may use cookies or similar technologies and receive technical data such as your IP address and browser details.'],
 ['Your choices',`To see, correct or delete your account data, email ${mail}.`]]),
 terms:info('Terms and Conditions',[['','Last updated 26 December 2026.'],
 ['Ownership','Manga, artwork and text published here belong to their creator. Do not copy, repost, sell or use them to train AI without written permission.'],
